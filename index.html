@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Continue to Offers</title>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;margin:0;background:#f5f7fb;color:#222;display:flex;align-items:center;justify-content:center;height:100vh}
+  .card{background:#fff;border-radius:12px;padding:26px;max-width:560px;text-align:center;box-shadow:0 8px 30px rgba(10,20,40,.06)}
+  h1{font-size:20px;margin:0 0 8px}
+  p{color:#555;margin:0 0 18px}
+  .btn{display:inline-block;padding:12px 22px;border-radius:8px;background:#0066ff;color:#fff;text-decoration:none;font-weight:700;opacity:.6;pointer-events:none}
+  .btn.enabled{opacity:1;pointer-events:auto}
+  .small{font-size:12px;color:#888;margin-top:12px}
+  .count{font-weight:700;margin-left:8px}
+</style>
+</head>
+<body>
+  <div class="card" role="main" aria-labelledby="title">
+    <h1 id="title">Check Out Our Latest Offers</h1>
+    <p>Click the button below to see a selection of top offers from our partners.</p>
+
+    <!-- INSERT YOUR SMARTLINK HERE -->
+    <a id="goBtn" class="btn" href="#" data-link="https://otieu.com/4/9973841utm_source=prelander&utm_campaign=test">View Offers <span class="count" id="count">3</span></a>
+
+    <div class="small">No installation required. Clicking will open the offer in a new window.</div>
+  </div>
+
+<script>
+(function(){
+  var btn = document.getElementById('goBtn');
+  var countEl = document.getElementById('count');
+  var smart = btn.getAttribute('data-link');
+  var t = 3; // countdown in seconds
+
+  countEl.textContent = t;
+  var timer = setInterval(function(){
+    t--;
+    countEl.textContent = t > 0 ? t : '';
+    if(t <= 0){
+      clearInterval(timer);
+      btn.classList.add('enabled');
+      btn.setAttribute('aria-disabled','false');
+    }
+  }, 1000);
+
+  btn.addEventListener('click', function(e){
+    if(!btn.classList.contains('enabled')) { e.preventDefault(); return; }
+    e.preventDefault();
+    window.open(smart, '_blank', 'noopener,noreferrer');
+    // optionally redirect original page to blank or thank-you page
+    // window.location.href = '/thanks.html';
+  });
+})();
+</script>
+</body>
+</html>
